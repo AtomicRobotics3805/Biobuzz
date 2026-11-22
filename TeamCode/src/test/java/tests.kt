@@ -1,9 +1,9 @@
 package org.firstinspires.ftc.teamcode
 
 import com.pedropathing.math.Pose
-import org.junit.Test
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertThrows
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertThrows
+import org.junit.jupiter.api.Test
 
 class AutoAimCalcsTest {
 

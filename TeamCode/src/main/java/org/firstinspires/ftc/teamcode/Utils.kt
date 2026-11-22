@@ -5,12 +5,13 @@ import android.util.Log
 import com.bylazar.telemetry.PanelsTelemetry
 import com.pedropathing.math.Pose
 import com.qualcomm.robotcore.util.RobotLog
+import dev.nextftc.robot.Mechanism
 import org.firstinspires.ftc.robotcore.external.Telemetry
 import java.io.BufferedWriter
 import java.io.File
 import java.io.FileWriter
 
-object Logger {
+object Logger : Mechanism{
     private val panelsTelemetry = PanelsTelemetry.telemetry
 
     lateinit var loggerTelemetry: Telemetry
@@ -32,14 +33,14 @@ object Logger {
     }
 
     fun setTelemetry(telemetry: Telemetry) {
-        Logger.loggerTelemetry = telemetry
+        loggerTelemetry = telemetry
     }
 
     fun addData(caption: String, value: Any) {
         panelsTelemetry.addData(caption, value)
     }
 
-    fun update() {
+    override fun periodic() {
         panelsTelemetry.update(loggerTelemetry)
     }
 

@@ -26,9 +26,10 @@ import kotlin.math.PI
 @Configurable
 object Shooter : Mechanism {
 
-    var targetRPM = 2500.0 //TODO
+    var targetRPM = 2500.0
 
-    val motor = NextMotor("shooter")
+    val motor1 = NextMotor("shooter1")
+    val motor2 = NextMotor("shooter2")
 
     @JvmField var FFCoefficients = SimpleFFCoefficients(0.0005, 0.0, 0.055)
     @JvmField var PIDCoefficients = PIDCoefficients(0.006, 0.0, 0.018)
@@ -36,9 +37,10 @@ object Shooter : Mechanism {
     var ff = SimpleFeedforward(FFCoefficients)
     var pid = PIDController(PIDCoefficients)
     init {
-        motor.anglePerCount = (2.0 * PI / 28.0).radians
-        motor.zeroPowerBehavior = NextMotor.ZeroPowerBehavior.FLOAT
-//        AutoAimCalcs.generateShooterEquation()
+        motor1.anglePerCount = (2.0 * PI / 28.0).radians
+        motor1.zeroPowerBehavior = NextMotor.ZeroPowerBehavior.FLOAT
+        AutoAimCalcs.generateShooterEquation()
+        motor2.follow(motor1, NextMotor.Direction.REVERSE)
     }
 
     fun start() = instant {
@@ -50,13 +52,13 @@ object Shooter : Mechanism {
         }
 
     override fun periodic() {
-        motor.throttle = (pid.calculate(error = targetRPM - motor.encoderVelocity.into(RotationsPerMinute)) + ff.calculate(targetRPM)).coerceIn(-1.0,1.0)
+        motor1.throttle = (pid.calculate(error = targetRPM - motor1.encoderVelocity.into(RotationsPerMinute)) + ff.calculate(targetRPM)).coerceIn(-1.0,1.0)
         if (!AUTO_DISTANCING) {
             AutoAimCalcs.calculateRPM(SHOOTING, GlobalVars.SHOOTER_AIM.distanceInches)
         }
-        Logger.addData("Shooter power: ", motor.throttle)
+        Logger.addData("Shooter power: ", motor1.throttle)
         Logger.addData("Target vel: ", targetRPM)
-        Logger.addData("Current vel", motor.encoderVelocity.magnitude)
+        Logger.addData("Current vel", motor1.encoderVelocity.magnitude)
         pid = PIDController(PIDCoefficients)
         ff = SimpleFeedforward(FFCoefficients)
     }

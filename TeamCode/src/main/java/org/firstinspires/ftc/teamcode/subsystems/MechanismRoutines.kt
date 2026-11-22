@@ -23,7 +23,7 @@ object MechanismRoutines {
         await(Shooter.start())
         waitUntil { Shooter.motor.encoderVelocity.into(RotationsPerMinute) >= 250 /*TODO() For some reason the encoder reads at 250 ish when its at 2400. need  to tune the exact number*/ }
         await(Intake.start())
-        wait(2.0) //TODO
+        wait(3.0) //TODO
         await(Intake.slowIn())
         await(Gate.open())
         wait(2.0)

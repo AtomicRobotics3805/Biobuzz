@@ -14,14 +14,16 @@ import dev.nextftc.units.unittypes.AngleUnit
 import org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry
 import org.firstinspires.ftc.teamcode.GlobalVars.OPMODE_START_TIME
 import org.firstinspires.ftc.teamcode.pedro.Constants
+import org.firstinspires.ftc.teamcode.pedro.DrivetrainCommands
 import org.firstinspires.ftc.teamcode.subsystems.Gate
 import org.firstinspires.ftc.teamcode.subsystems.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
+import org.firstinspires.ftc.teamcode.subsystems.Transfer
 import org.firstinspires.ftc.teamcode.subsystems.Turret
 import org.opencv.android.Utils
 
 object Allanite : NextRobot {
-    override val mechanisms by lazy { setOf(Gate, Intake, Shooter, Turret) }
+    override val mechanisms by lazy { setOf(Gate, Intake, Shooter, Turret, Transfer, Logger) }
     val panelsField = PanelsField.field
 
     init {
@@ -42,7 +44,9 @@ object Allanite : NextRobot {
         }
 
     fun globalOnStart() {
+        Paths.initialize()
         OPMODE_START_TIME = System.currentTimeMillis()
+        DrivetrainCommands.initCommands(this)
     }
 
     override fun periodic() {
@@ -57,12 +61,11 @@ object Allanite : NextRobot {
 //            Shooter.motor.encoderVelocity.magnitude,
 //            Shooter.motor.throttle
 //        )
-        Logger.update()
 
 //        panelsField.cursorX = follower.pose().x()
 //        panelsField.cursorY = follower.pose().y()
 //        panelsField.cursorHeading = follower.pose().heading()
-//        panelsField.rect( 14.42149,16.37425)
+//        panelsField.rect( 14.42149,16.05929)
 //        panelsField.update()
     }
 }

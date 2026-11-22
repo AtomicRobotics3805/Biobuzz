@@ -2,12 +2,14 @@ package org.firstinspires.ftc.teamcode.subsystems
 
 import com.bylazar.configurables.annotations.Configurable
 import com.qualcomm.robotcore.hardware.AnalogInput
+import com.qualcomm.robotcore.hardware.PwmControl
 import com.qualcomm.robotcore.util.RobotLog
 import dev.nextftc.control.feedback.PIDCoefficients
 import dev.nextftc.control.feedback.PIDController
 import dev.nextftc.control.feedforward.SimpleFFCoefficients
 import dev.nextftc.control.feedforward.SimpleFeedforward
 import dev.nextftc.hardware.actuators.NextMotor
+import dev.nextftc.hardware.actuators.NextServo
 import dev.nextftc.robot.Mechanism
 import dev.nextftc.units.Degrees
 import dev.nextftc.units.degrees
@@ -20,57 +22,45 @@ import org.firstinspires.ftc.teamcode.Logger
 @Configurable
 object Turret : Mechanism {
 
-    val motorTicksPerRev = 383.6
-
-    val motorToTurretRatio = 20.0/100.0
-
-    @JvmField
-    var motorPosition = 0.0.degrees
+    val turretDegreesPerServoRange = 900.0
 
     @JvmField
     var targetPosition = 0.0.degrees
     @JvmField
     var turretPos = 0.0.degrees
 
-    val motor = NextMotor("turret", (motorTicksPerRev / 360).degrees)
-    lateinit var encoder: AnalogInput
+    val servo = NextServo("turret")
 
     @JvmField var FFCoefficients = SimpleFFCoefficients(0.0005, 0.0, 0.055)
     @JvmField var PIDCoefficients = PIDCoefficients(0.006, 0.0, 0.018)
 
 
     init {
-        motor.zeroPowerBehavior = NextMotor.ZeroPowerBehavior.BRAKE
-        motor.anglePerCount = (360/motorTicksPerRev).degrees
-        motor.velocityConstants.apply {
-            this.kP = this@Turret.PIDCoefficients.kP
-            this.kI = this@Turret.PIDCoefficients.kI
-            this.kD = this@Turret.PIDCoefficients.kD
-            this.kS = this@Turret.FFCoefficients.kS
-            this.kV = this@Turret.FFCoefficients.kV
-            this.kA = this@Turret.FFCoefficients.kA
-        }
+        servo.pwmRange = PwmControl.PwmRange(500.0, 2500.0)
     }
 
     override fun periodic() {
-        motorPosition = motor.encoderPosition
-        turretPos = motorPosition.turretMotorToTurretAngle()
+        turretPos = servo.position.turretServoToTurretAngle()
 
-        if (AUTO_AIM) {
-            targetPosition = GlobalVars.SHOOTER_AIM.turretAngleDeg.degrees
+        targetPosition = if (AUTO_AIM) {
+            GlobalVars.SHOOTER_AIM.turretAngleDeg.degrees
         } else {
-            targetPosition = 0.0.degrees
+            0.0.degrees
         }
 
-        motor.setAbsolutePositionSetpoint(targetPosition)
+        servo.position = targetPosition.turretAngleToTurretServo()
 
         Logger.addData("Turret pos", turretPos)
     }
 
-
-    fun Angle.turretMotorToTurretAngle(): Angle {
-        return ((this.into(Degrees)/motorTicksPerRev)*motorToTurretRatio).degrees
+    // Servo position (0.0 - 1.0) to turret angle
+    fun Double.turretServoToTurretAngle(): Angle {
+        return ((this - 0.5) * turretDegreesPerServoRange).degrees
     }
 
+    // Turret angle to servo position (0.0 - 1.0)
+    fun Angle.turretAngleToTurretServo(): Double {
+        return 0.5 + this.into(Degrees) / turretDegreesPerServoRange
+    }
 
 }
