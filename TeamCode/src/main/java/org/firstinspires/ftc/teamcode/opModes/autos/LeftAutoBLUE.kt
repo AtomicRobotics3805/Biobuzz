@@ -7,6 +7,8 @@
 //import dev.nextftc.extensions.pedro.PedroComponent
 //import dev.nextftc.ftc.NextFTCOpMode
 //import dev.nextftc.ftc.components.BulkReadComponent
+//import dev.nextftc.robot.opmode.NextOpMode
+//import org.firstinspires.ftc.teamcode.Allanite
 //import org.firstinspires.ftc.teamcode.AutoRoutines
 //import org.firstinspires.ftc.teamcode.GlobalVars
 //import org.firstinspires.ftc.teamcode.Paths
@@ -17,22 +19,17 @@
 //import org.firstinspires.ftc.teamcode.subsystems.Turret
 //
 //@Autonomous(name = "Left Auto BLUE")
-//class RightAutoBLUE : NextFTCOpMode() {
+//class LeftAutoBLUE(val robot: Allanite) : NextOpMode(robot) {
 //
 //    init {
-//        addComponents(
-//            SubsystemComponent(Shooter, Gate, Turret, Intake),
-//            BulkReadComponent,
-//            PedroComponent(Constants::create)
-//        )
+//        Allanite.globalOnStart()
 //        telemetry = JoinedTelemetry(PanelsTelemetry.ftcTelemetry, telemetry)
 //        GlobalVars.RED_ALLIANCE = false
-//        Paths.initialize()
-//        PedroComponent.follower.setPose(Paths.right1Start)
+//        Paths.initialize(Paths.ri)
 //    }
 //
 //    override fun onStartButtonPressed() {
-//        AutoRoutines.rightAuto()
+//        AutoRoutines.leftAuto()
 //    }
 //
 //    override fun onStop() {

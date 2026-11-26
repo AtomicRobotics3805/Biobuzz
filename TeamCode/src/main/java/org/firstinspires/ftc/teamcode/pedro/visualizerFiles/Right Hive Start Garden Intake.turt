@@ -1,0 +1,205 @@
+{
+  "version": "2.7.1",
+  "header": {
+    "info": "Created with Turtle Tracer",
+    "copyright": "Copyright 2026 Matthew Allen. Licensed under the Modified Apache License, Version 2.0.",
+    "link": "https://github.com/Mallen220/TurtleTracer"
+  },
+  "startPoint": {
+    "x": 56.03,
+    "y": 7.22,
+    "locked": false,
+    "heading": "linear",
+    "startDeg": -180,
+    "endDeg": -90
+  },
+  "lines": [
+    {
+      "id": "line-mv8ps4jn-quhav6",
+      "color": "#ffc516",
+      "name": "rightStartToGarden",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 4000,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 9,
+        "y": 15.5,
+        "heading": "piecewise",
+        "segments": [
+          {
+            "tStart": 0,
+            "tEnd": 0.18,
+            "heading": "constant",
+            "degrees": 180
+          },
+          {
+            "tStart": 0.18,
+            "tEnd": 0.81,
+            "heading": "linear",
+            "startDeg": 180,
+            "endDeg": -90
+          },
+          {
+            "tStart": 0.81,
+            "tEnd": 1,
+            "heading": "constant",
+            "endDeg": -90,
+            "degrees": -90
+          }
+        ]
+      },
+      "controlPoints": [
+        {
+          "x": 28.3,
+          "y": 26.1
+        }
+      ],
+      "eventMarkers": [],
+      "hidden": false
+    },
+    {
+      "id": "line-mv8xvbvu-aksr3r",
+      "color": "#D96AD7",
+      "name": "intakeGarden",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 9,
+        "y": 12,
+        "heading": "constant",
+        "degrees": -90
+      },
+      "controlPoints": [],
+      "eventMarkers": [],
+      "hidden": false
+    },
+    {
+      "id": "mwxzwecj-q632ol",
+      "name": "intakeGardenToLeftShoot",
+      "endPoint": {
+        "x": 60.7,
+        "y": 135.8,
+        "heading": "piecewise",
+        "degrees": -90,
+        "segments": [
+          {
+            "tStart": 0,
+            "tEnd": 0.05,
+            "heading": "constant",
+            "reverse": false,
+            "degrees": -90
+          },
+          {
+            "tStart": 0.05,
+            "tEnd": 0.93,
+            "heading": "tangential",
+            "reverse": true
+          },
+          {
+            "tStart": 0.93,
+            "tEnd": 1,
+            "heading": "linear",
+            "reverse": false,
+            "startDeg": -92.9,
+            "endDeg": -90
+          }
+        ]
+      },
+      "controlPoints": [
+        {
+          "x": 10.1,
+          "y": 32.6
+        },
+        {
+          "x": 98.4,
+          "y": 0
+        },
+        {
+          "x": 48.4,
+          "y": 69.91095890410958
+        }
+      ],
+      "color": "#785678",
+      "eventMarkers": [],
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "hidden": false
+    }
+  ],
+  "sequence": [
+    {
+      "kind": "path",
+      "lineId": "line-mv8ps4jn-quhav6"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mv8xvbvu-aksr3r"
+    },
+    {
+      "kind": "path",
+      "lineId": "mwxzwecj-q632ol"
+    }
+  ],
+  "shapes": [
+    {
+      "id": "triangle-1",
+      "name": "Opposing Side",
+      "vertices": [
+        {
+          "x": 141.5,
+          "y": 0
+        },
+        {
+          "x": 141.5,
+          "y": 141.5
+        },
+        {
+          "x": 70.75,
+          "y": 141.5
+        },
+        {
+          "x": 70.75,
+          "y": 0
+        }
+      ],
+      "color": "#dc2626",
+      "fillColor": "#ff6b6b",
+      "type": "obstacle"
+    },
+    {
+      "id": "triangle-2",
+      "name": "Hive Leg",
+      "vertices": [
+        {
+          "x": 51,
+          "y": 48
+        },
+        {
+          "x": 51,
+          "y": 93
+        },
+        {
+          "x": 45,
+          "y": 93
+        },
+        {
+          "x": 45,
+          "y": 48
+        }
+      ],
+      "color": "#2563eb",
+      "fillColor": "#60a5fa",
+      "type": "obstacle"
+    }
+  ],
+  "extraData": {}
+}

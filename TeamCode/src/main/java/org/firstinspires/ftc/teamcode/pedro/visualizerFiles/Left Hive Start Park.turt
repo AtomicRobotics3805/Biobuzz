@@ -1,9 +1,17 @@
 {
+  "version": "2.7.1",
+  "header": {
+    "info": "Created with Turtle Tracer",
+    "copyright": "Copyright 2026 Matthew Allen. Licensed under the Modified Apache License, Version 2.0.",
+    "link": "https://github.com/Mallen220/TurtleTracer"
+  },
   "startPoint": {
-    "x": 63,
-    "y": 133.2,
+    "x": 60.7,
+    "y": 135.8,
     "locked": false,
-    "headingDeg": 90
+    "heading": "linear",
+    "startDeg": -90,
+    "endDeg": -90
   },
   "lines": [
     {
@@ -18,7 +26,37 @@
       "kind": "atomic",
       "endPoint": {
         "x": 11,
-        "y": 129.5
+        "y": 135.789255,
+        "heading": "piecewise",
+        "segments": [
+          {
+            "tStart": 0,
+            "tEnd": 0.07,
+            "heading": "constant",
+            "degrees": -90
+          },
+          {
+            "tStart": 0.07,
+            "tEnd": 0.53,
+            "heading": "tangential",
+            "reverse": true
+          },
+          {
+            "tStart": 0.53,
+            "tEnd": 0.97,
+            "heading": "linear",
+            "endDeg": -90,
+            "reverse": false
+          },
+          {
+            "tStart": 0.97,
+            "tEnd": 1,
+            "heading": "constant",
+            "endDeg": -90,
+            "reverse": false,
+            "degrees": -90
+          }
+        ]
       },
       "controlPoints": [
         {
@@ -26,44 +64,8 @@
           "y": 113.46536066548876
         }
       ],
-      "heading": {
-        "type": "piecewise",
-        "startDeg": 270,
-        "endDeg": 270,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.08945684136374812,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            },
-            {
-              "startProgress": 0.08945684136374812,
-              "endProgress": 0.8658146160790703,
-              "interpolationType": "tangential",
-              "reversed": false,
-              "continueFromPrevious": false
-            },
-            {
-              "startProgress": 0.8658146160790703,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": true,
-              "parameters": {
-                "startDeg": 0,
-                "endDeg": 270
-              }
-            }
-          ]
-        },
-        "degrees": 180
-      }
+      "eventMarkers": [],
+      "hidden": false
     },
     {
       "id": "line-mv8xvbvu-aksr3r",
@@ -77,14 +79,23 @@
       "kind": "atomic",
       "endPoint": {
         "x": 11,
-        "y": 123
+        "y": 123,
+        "heading": "constant",
+        "degrees": -90
       },
       "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "reverse": true,
-        "degrees": 270
-      }
+      "eventMarkers": [],
+      "hidden": false
+    }
+  ],
+  "sequence": [
+    {
+      "kind": "path",
+      "lineId": "line-mv8ps4jn-quhav6"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mv8xvbvu-aksr3r"
     }
   ],
   "shapes": [
@@ -137,17 +148,5 @@
       "fillColor": "#60a5fa"
     }
   ],
-  "sequence": [
-    {
-      "kind": "path",
-      "lineId": "line-mv8ps4jn-quhav6"
-    },
-    {
-      "kind": "path",
-      "lineId": "line-mv8xvbvu-aksr3r"
-    }
-  ],
-  "fieldPoints": [],
-  "version": "1.5.0",
-  "timestamp": "2026-10-17T05:43:23.657Z"
+  "extraData": {}
 }

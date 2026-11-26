@@ -14,10 +14,26 @@ object DrivetrainCommands {
         DrivetrainCommands.robot = robot
     }
 
+    /**
+     * Creates a command that makes the follower follow a path and finish when the follower reaches the end of the path.
+     *
+     * @param path  the path to follow
+     * @param speed the speed (as a percent of the max speed) to follow the path
+     */
     fun runPath(path: Path, speed: Double = 1.0) = follow(robot.follower, path.with(Constants.foresightConfig.maxPathSpeed.at(speed)))
 
-    fun holdPoint(point: Pose) = instant {
-        robot.follower.hold(point)
+
+    /**
+     * Creates a command that holds the given point. If no point is given, it holds the current point
+     *
+     * @param point the point to hold. If it is null, it holds the current point
+     */
+    fun holdPoint(point: Pose?) = instant {
+        if (point != null) {
+            robot.follower.hold(point)
+        }  else {
+            robot.follower.hold(robot.follower.pose() )
+        }
     }
 
 
