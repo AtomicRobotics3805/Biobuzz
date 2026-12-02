@@ -1,15 +1,21 @@
 package org.firstinspires.ftc.teamcode.opModes.teleops
 
 import com.bylazar.gamepad.PanelsGamepad
+import dev.nextftc.robot.coroutine.command
 import dev.nextftc.robot.opmode.NextOpMode
 import dev.nextftc.robot.opmode.NextTeleop
 import org.firstinspires.ftc.teamcode.Allanite
 import dev.nextftc.robot.triggers.CommandGamepad
-import org.firstinspires.ftc.teamcode.Logger
+import org.firstinspires.ftc.teamcode.GlobalVars
+import org.firstinspires.ftc.teamcode.Paths
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain
 import org.firstinspires.ftc.teamcode.subsystems.Gate
 import org.firstinspires.ftc.teamcode.subsystems.Gate.instant
 import org.firstinspires.ftc.teamcode.subsystems.Intake
+import org.firstinspires.ftc.teamcode.subsystems.LED
+import org.firstinspires.ftc.teamcode.subsystems.MechanismRoutines
+import org.firstinspires.ftc.teamcode.subsystems.Shooter
+import org.firstinspires.ftc.teamcode.subsystems.Transfer
 
 @NextTeleop("TeleOp")
 class TeleOp(val robot: Allanite) : NextOpMode(robot) {
@@ -18,11 +24,14 @@ class TeleOp(val robot: Allanite) : NextOpMode(robot) {
     val driver = CommandGamepad(gamepad1)
     val operator = CommandGamepad(gamepad2)
 
+    init {
+        Allanite.globalOnInit(telemetry)
+    }
 
     override fun start() {
         Allanite.globalOnStart()
         buildDriverControls()
-        Logger.setTelemetry(telemetry)
+
     }
 
     fun buildDriverControls() {
@@ -43,16 +52,28 @@ class TeleOp(val robot: Allanite) : NextOpMode(robot) {
             }
         ) // Reset IMU
 
-        driver.rightTrigger.isOver(0.5).toggleOnTrue( Intake.start() ).toggleOnFalse( Intake.slowIn() )
+        driver.a.toggleOnTrue(
+            instant {
+                Allanite.follower.setPose(Paths.factory.of(8.21, 135.79, 0.0))
+            }
+        )
 
-        driver.leftTrigger.isOver(0.5).toggleOnTrue( Intake.reverse() ).toggleOnFalse( Intake.slowIn() )
+        operator.rightTrigger.isOver(0.5).toggleOnTrue(MechanismRoutines.Intake() ).toggleOnFalse(MechanismRoutines.StopIntake() )
 
-        driver.leftBumper.toggleOnTrue(Gate.open() ).toggleOnFalse( Gate.close() )
+        operator.leftTrigger.isOver(0.5).toggleOnTrue(Intake.reverse() ).toggleOnFalse( Intake.slowOut() )
 
-        driver.a.toggleOnTrue(Gate.fixProng()).toggleOnFalse(Gate.close())
+        operator.leftBumper.toggleOnTrue(MechanismRoutines.BeginShoot() ).toggleOnFalse(MechanismRoutines.StopIntake() )
 
+        operator.rightBumper.toggleOnTrue(
+            command {
+                await(Intake.start())
+                await(Transfer.slowOut())
+            }).toggleOnFalse(MechanismRoutines.StopIntake())
+
+        operator.a.whileTrue(command {GlobalVars.AUTO_AIM = false}).whileFalse(command { GlobalVars.AUTO_AIM = true })
     }
 
     override fun end() {
+        Shooter.stop()
     }
 }

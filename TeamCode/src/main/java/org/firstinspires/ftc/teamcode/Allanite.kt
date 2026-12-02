@@ -4,11 +4,15 @@ import com.bylazar.field.PanelsField
 import com.bylazar.opmodecontrol.ActiveOpMode
 import com.bylazar.panels.Panels
 import com.bylazar.panels.PanelsConfig
+import com.bylazar.telemetry.JoinedTelemetry
+import com.bylazar.telemetry.PanelsTelemetry
+import com.bylazar.telemetry.TelemetryManager
 import com.pedropathing.follower.Follower
 import dev.nextftc.hardware.RobotController
 import dev.nextftc.hardware.RobotController.hardwareMap
 import dev.nextftc.robot.Mechanism
 import dev.nextftc.robot.NextRobot
+import dev.nextftc.telemetry.Telemetry
 import dev.nextftc.units.Degrees
 import dev.nextftc.units.unittypes.AngleUnit
 import org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry
@@ -17,19 +21,21 @@ import org.firstinspires.ftc.teamcode.pedro.Constants
 import org.firstinspires.ftc.teamcode.pedro.DrivetrainCommands
 import org.firstinspires.ftc.teamcode.subsystems.Gate
 import org.firstinspires.ftc.teamcode.subsystems.Intake
+import org.firstinspires.ftc.teamcode.subsystems.LED
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
 import org.firstinspires.ftc.teamcode.subsystems.Transfer
 import org.firstinspires.ftc.teamcode.subsystems.Turret
 import org.opencv.android.Utils
 
 object Allanite : NextRobot {
-    override val mechanisms by lazy { setOf(Gate, Intake, Shooter, Turret, Transfer, Logger) }
+    override val mechanisms by lazy { setOf(Gate, Intake, Shooter, Turret, Transfer) }
     val panelsField = PanelsField.field
+    lateinit var telemetry: org.firstinspires.ftc.robotcore.external.Telemetry
 
     init {
+//        panelsField.setOffsets(PanelsField.presets.PEDRO_PATHING)
 //        panelsField.setStyle("none", "white", 1.5)
 //        panelsField.registerImage("TeamCode/src/main/res/raw/field_image.png")
-//        panelsField.setOffsets(PanelsField.presets.PEDRO_PATHING)
     }
 
 
@@ -43,8 +49,12 @@ object Allanite : NextRobot {
             return _follower!!
         }
 
+    fun globalOnInit(telemetry: org.firstinspires.ftc.robotcore.external.Telemetry) {
+        this.telemetry = JoinedTelemetry(telemetry)
+    }
+
+
     fun globalOnStart() {
-        Paths.initialize()
         OPMODE_START_TIME = System.currentTimeMillis()
         DrivetrainCommands.initCommands(this)
     }
@@ -52,6 +62,7 @@ object Allanite : NextRobot {
     override fun periodic() {
         follower.update()
         GlobalVars.SHOOTER_AIM = AutoAimCalcs.calculateAim(follower.pose())
+        telemetry.update()
 //        Logger.log(
 //            System.currentTimeMillis() - OPMODE_START_TIME,
 //            follower.pose(),

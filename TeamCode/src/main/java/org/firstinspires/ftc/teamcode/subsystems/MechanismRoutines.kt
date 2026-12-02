@@ -20,7 +20,7 @@ object MechanismRoutines {
         await(command { Shooter.motor1.velocityPID.error < 100.0})
         await(Gate.open())
         wait(0.2)
-        await(Transfer.start())
+        await(Transfer.slowIn())
     }
 
     fun EndShoot() = command {

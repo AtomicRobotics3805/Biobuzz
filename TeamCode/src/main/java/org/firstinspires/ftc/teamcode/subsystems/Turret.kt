@@ -15,9 +15,9 @@ import dev.nextftc.units.Degrees
 import dev.nextftc.units.degrees
 import dev.nextftc.units.measuretypes.Angle
 import dev.nextftc.units.rotations
+import org.firstinspires.ftc.teamcode.Allanite
 import org.firstinspires.ftc.teamcode.GlobalVars
 import org.firstinspires.ftc.teamcode.GlobalVars.AUTO_AIM
-import org.firstinspires.ftc.teamcode.Logger
 
 @Configurable
 object Turret : Mechanism {
@@ -30,10 +30,6 @@ object Turret : Mechanism {
     var turretPos = 0.0.degrees
 
     val servo = NextServo("turret")
-
-    @JvmField var FFCoefficients = SimpleFFCoefficients(0.0005, 0.0, 0.055)
-    @JvmField var PIDCoefficients = PIDCoefficients(0.006, 0.0, 0.018)
-
 
     init {
         servo.pwmRange = PwmControl.PwmRange(500.0, 2500.0)
@@ -50,7 +46,7 @@ object Turret : Mechanism {
 
         servo.position = targetPosition.turretAngleToTurretServo()
 
-        Logger.addData("Turret pos", turretPos)
+        Allanite.telemetry.addData("Turret pos", turretPos)
     }
 
     // Servo position (0.0 - 1.0) to turret angle

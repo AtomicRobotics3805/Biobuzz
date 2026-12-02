@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.subsystems
 import com.qualcomm.robotcore.util.RobotLog
 import dev.nextftc.hardware.actuators.NextMotor
 import dev.nextftc.robot.Mechanism
-import org.firstinspires.ftc.teamcode.Logger
+import org.firstinspires.ftc.teamcode.Allanite
 
 object Transfer : Mechanism {
     val motor = NextMotor("transfer")
@@ -14,7 +14,7 @@ object Transfer : Mechanism {
     }
 
     override fun periodic() {
-        Logger.addData("Transfer power: ", motor.throttle)
+        Allanite.telemetry.addData("Transfer power: ", motor.throttle)
     }
 
     fun start() = instant { motor.throttle = 1.0 }

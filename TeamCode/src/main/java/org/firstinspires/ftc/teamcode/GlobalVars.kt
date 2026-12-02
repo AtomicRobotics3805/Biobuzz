@@ -25,5 +25,10 @@ object GlobalVars {
     var AUTO_DISTANCING = false
 
     @JvmField
+    var AUTO_SIDE = "Left"
+
+    @JvmField
+    var RIGHT_AUTO_PARK = false
+    @JvmField
     var OPMODE_START_TIME: Long = 0L
 }

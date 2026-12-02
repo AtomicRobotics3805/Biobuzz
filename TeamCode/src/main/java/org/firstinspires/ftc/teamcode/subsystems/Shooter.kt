@@ -16,31 +16,38 @@ import dev.nextftc.units.radians
 import dev.nextftc.units.rotations
 import dev.nextftc.units.rpm
 import dev.nextftc.units.unittypes.AngularVelocityUnit
+import org.firstinspires.ftc.teamcode.Allanite
 import org.firstinspires.ftc.teamcode.AutoAimCalcs
 import org.firstinspires.ftc.teamcode.GlobalVars
 import org.firstinspires.ftc.teamcode.GlobalVars.AUTO_DISTANCING
 import org.firstinspires.ftc.teamcode.GlobalVars.SHOOTING
-import org.firstinspires.ftc.teamcode.Logger
 import kotlin.math.PI
 
 @Configurable
 object Shooter : Mechanism {
 
-    var targetRPM = 2500.0
+    @JvmField var targetRPM = 2500
 
-    val motor1 = NextMotor("shooter1")
-    val motor2 = NextMotor("shooter2")
+    @JvmField val motor1 = NextMotor("shooter1")
+    @JvmField val motor2 = NextMotor("shooter2")
 
-    @JvmField var FFCoefficients = SimpleFFCoefficients(0.0005, 0.0, 0.055)
-    @JvmField var PIDCoefficients = PIDCoefficients(0.006, 0.0, 0.018)
+    @JvmField var p1 = 0.0
+    @JvmField var d1 = 0.0
+    @JvmField var s1 = 0.0
+    @JvmField var v1 = 0.0
+    @JvmField var a1 = 0.0
 
-    var ff = SimpleFeedforward(FFCoefficients)
-    var pid = PIDController(PIDCoefficients)
+    @JvmField var p2 = 0.0
+    @JvmField var d2 = 0.0
+    @JvmField var s2 = 0.0
+    @JvmField var v2 = 0.0
+    @JvmField var a2 = 0.0
+
     init {
-        motor1.anglePerCount = (2.0 * PI / 28.0).radians
         motor1.zeroPowerBehavior = NextMotor.ZeroPowerBehavior.FLOAT
+
+        motor2.zeroPowerBehavior = NextMotor.ZeroPowerBehavior.FLOAT
         AutoAimCalcs.generateShooterEquation()
-        motor2.follow(motor1, NextMotor.Direction.REVERSE)
     }
 
     fun start() = instant {
@@ -52,15 +59,29 @@ object Shooter : Mechanism {
         }
 
     override fun periodic() {
-        motor1.throttle = (pid.calculate(error = targetRPM - motor1.encoderVelocity.into(RotationsPerMinute)) + ff.calculate(targetRPM)).coerceIn(-1.0,1.0)
-        if (!AUTO_DISTANCING) {
-            AutoAimCalcs.calculateRPM(SHOOTING, GlobalVars.SHOOTER_AIM.distanceInches)
+
+        if (AUTO_DISTANCING) {
+            targetRPM = AutoAimCalcs.calculateRPM(SHOOTING, GlobalVars.SHOOTER_AIM.distanceInches)
         }
-        Logger.addData("Shooter power: ", motor1.throttle)
-        Logger.addData("Target vel: ", targetRPM)
-        Logger.addData("Current vel", motor1.encoderVelocity.magnitude)
-        pid = PIDController(PIDCoefficients)
-        ff = SimpleFeedforward(FFCoefficients)
+        Allanite.telemetry.addData("Shooter power: ", motor1.throttle)
+        Allanite.telemetry.addData("Target vel: ", targetRPM)
+        Allanite.telemetry.addData("Current vel", motor1.encoderVelocity.magnitude)
+
+        motor1.velocityConstants.apply {
+            this.kP = p1
+            this.kD = d1
+            this.kS = s1
+            this.kV = v1
+            this.kA = a1
+        }
+
+        motor2.velocityConstants.apply {
+            this.kP = p2
+            this.kD = d2
+            this.kS = s2
+            this.kV = v2
+            this.kA = a2
+        }
     }
 
 }

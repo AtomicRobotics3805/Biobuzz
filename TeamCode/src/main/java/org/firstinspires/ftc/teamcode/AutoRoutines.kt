@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Transfer
 object AutoRoutines {
 
     @JvmField
-    val leftAutoDelay = 0.0
+    var leftAutoDelay = 0.0
 
 
     fun rightAuto() = command {

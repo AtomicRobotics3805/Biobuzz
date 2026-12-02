@@ -29,7 +29,7 @@ object Drivetrain : Mechanism {
 
         frontLeft.direction = NextMotor.Direction.REVERSE
         backLeft.direction = NextMotor.Direction.REVERSE
-        imu.initialize(IMU.Parameters(RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.LEFT, RevHubOrientationOnRobot.UsbFacingDirection.BACKWARD)))
+        imu.initialize(IMU.Parameters(RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.RIGHT, RevHubOrientationOnRobot.UsbFacingDirection.BACKWARD)))
     }
 
     fun mecanumDriveFieldCentric(
@@ -66,29 +66,4 @@ object Drivetrain : Mechanism {
         frontRight.throttle = (frontRightPower)
         backRight.throttle = (backRightPower)
     }
-
-    /**
-     * Positive axial power moves bot forward, negative moves bot backward
-     *
-     * Positive lateral power moves bot right, negative moves bot left
-     *
-     * Positive angular power moves bot clockwise, negative moves bot counterclockwise
-     */
-
-    fun startAutoDrive(axialPower: Double = 0.0, lateralPower: Double = 0.0, angularPower: Double = 0.0) {
-        // Denominator is the largest motor power (absolute value) or 1
-        // This ensures all the powers maintain the same ratio,
-        // but only if at least one is out of the range [-1, 1]
-        val denominator: Double = (abs(axialPower) + abs(lateralPower) + abs(angularPower)).coerceAtLeast(1.0)
-        val frontLeftPower: Double = (axialPower + lateralPower + angularPower) / denominator
-        val backLeftPower: Double = (axialPower - lateralPower + angularPower) / denominator
-        val frontRightPower: Double = (axialPower - lateralPower - angularPower) / denominator
-        val backRightPower: Double = (axialPower + lateralPower - angularPower) / denominator
-
-        frontLeft.throttle = (frontLeftPower)
-        backLeft.throttle = (backLeftPower)
-        frontRight.throttle = (frontRightPower)
-        backRight.throttle = (backRightPower)
-    }
-
 }
