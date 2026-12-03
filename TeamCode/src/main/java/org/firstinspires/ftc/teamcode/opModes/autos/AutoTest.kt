@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opModes.autos
 
+import com.bylazar.telemetry.JoinedTelemetry
 import com.pedropathing.ivy.Command
 import com.pedropathing.math.Pose
 import dev.nextftc.robot.coroutine.command
@@ -15,7 +16,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter
 @NextAutonomous()
 class AutoTest(robot: Allanite) : NextOpMode(robot) {
     init {
-        Allanite.globalOnInit(telemetry)
+        Allanite.globalOnInit(JoinedTelemetry(telemetry))
         autoSelection(CommandGamepad(gamepad1))
     }
 

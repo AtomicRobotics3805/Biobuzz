@@ -33,9 +33,8 @@ object Allanite : NextRobot {
     lateinit var telemetry: org.firstinspires.ftc.robotcore.external.Telemetry
 
     init {
-//        panelsField.setOffsets(PanelsField.presets.PEDRO_PATHING)
-//        panelsField.setStyle("none", "white", 1.5)
-//        panelsField.registerImage("TeamCode/src/main/res/raw/field_image.png")
+        panelsField.init()
+        panelsField.setOffsets(PanelsField.presets.PEDRO_PATHING)
     }
 
 
@@ -50,7 +49,7 @@ object Allanite : NextRobot {
         }
 
     fun globalOnInit(telemetry: org.firstinspires.ftc.robotcore.external.Telemetry) {
-        this.telemetry = JoinedTelemetry(telemetry)
+        this.telemetry = telemetry
     }
 
 

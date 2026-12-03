@@ -29,6 +29,9 @@ object Turret : Mechanism {
     @JvmField
     var turretPos = 0.0.degrees
 
+    @JvmField
+    var turretOffset = 45.0.degrees
+
     val servo = NextServo("turret")
 
     init {
@@ -38,10 +41,8 @@ object Turret : Mechanism {
     override fun periodic() {
         turretPos = servo.position.turretServoToTurretAngle()
 
-        targetPosition = if (AUTO_AIM) {
-            GlobalVars.SHOOTER_AIM.turretAngleDeg.degrees
-        } else {
-            0.0.degrees
+        if (AUTO_AIM) {
+            turretPos = GlobalVars.SHOOTER_AIM.turretAngleDeg.degrees
         }
 
         servo.position = targetPosition.turretAngleToTurretServo()
@@ -51,12 +52,12 @@ object Turret : Mechanism {
 
     // Servo position (0.0 - 1.0) to turret angle
     fun Double.turretServoToTurretAngle(): Angle {
-        return ((this - 0.5) * turretDegreesPerServoRange).degrees
+        return ((this - 0.5) * turretDegreesPerServoRange).degrees - turretOffset
     }
 
     // Turret angle to servo position (0.0 - 1.0)
     fun Angle.turretAngleToTurretServo(): Double {
-        return 0.5 + this.into(Degrees) / turretDegreesPerServoRange
+        return 0.5 + (this.into(Degrees) + turretOffset.into(Degrees))/ turretDegreesPerServoRange
     }
 
 }

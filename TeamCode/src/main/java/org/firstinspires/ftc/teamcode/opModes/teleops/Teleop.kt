@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.opModes.teleops
 
 import com.bylazar.gamepad.PanelsGamepad
+import com.bylazar.telemetry.JoinedTelemetry
 import dev.nextftc.robot.coroutine.command
 import dev.nextftc.robot.opmode.NextOpMode
 import dev.nextftc.robot.opmode.NextTeleop
@@ -25,7 +26,7 @@ class TeleOp(val robot: Allanite) : NextOpMode(robot) {
     val operator = CommandGamepad(gamepad2)
 
     init {
-        Allanite.globalOnInit(telemetry)
+        Allanite.globalOnInit(JoinedTelemetry(telemetry))
     }
 
     override fun start() {

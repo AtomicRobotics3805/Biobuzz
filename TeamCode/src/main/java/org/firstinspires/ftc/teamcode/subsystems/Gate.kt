@@ -11,9 +11,9 @@ object Gate : Mechanism {
     val servo = NextServo("gate")
 
     @JvmField
-    var closePos = 0.0
+    var closePos = 0.5
     @JvmField
-    var openPos = 0.1
+    var openPos = 0.2
 
 
     fun open() = instant { servo.position = openPos }
