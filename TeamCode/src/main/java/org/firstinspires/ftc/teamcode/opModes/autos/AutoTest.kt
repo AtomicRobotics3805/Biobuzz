@@ -17,7 +17,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter
 class AutoTest(robot: Allanite) : NextOpMode(robot) {
     init {
         Allanite.globalOnInit(JoinedTelemetry(telemetry))
-        autoSelection(CommandGamepad(gamepad1))
+        autoSelection(CommandGamepad(gamepad1)).schedule()
     }
 
     override fun start() {
@@ -67,11 +67,11 @@ fun autoSelection(gamepad: CommandGamepad): Command = Command.build()
             Allanite.telemetry.addLine("Press A 5 times if you are, press B 5 times if you are not")
             if (gamepad.a.multiPress(5, 3.0).getAsBoolean()) {
                 GlobalVars.AUTO_SIDE = "Left"
-                autoStartPos = Paths.factory.of(Paths.leftStartPos.x(), Paths.leftStartPos.y(), Paths.leftStartPos.heading())
+                Paths.initialize(Paths.factory.of(Paths.leftStartPos.x(), Paths.leftStartPos.y(), Paths.leftStartPos.heading()))
                 nextSelectionStep = "Delay"
             } else if (gamepad.b.multiPress(5, 3.0).getAsBoolean()) {
                 GlobalVars.AUTO_SIDE = "Right"
-                autoStartPos = Paths.factory.of(Paths.rightStartPos.x(), Paths.rightStartPos.y(), Paths.rightStartPos.heading())
+                Paths.initialize(Paths.factory.of(Paths.rightStartPos.x(), Paths.rightStartPos.y(), Paths.rightStartPos.heading()))
                 nextSelectionStep = "Park"
             }
         }

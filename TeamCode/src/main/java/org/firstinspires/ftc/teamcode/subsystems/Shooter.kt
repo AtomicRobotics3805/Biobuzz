@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems
 
 import com.bylazar.configurables.annotations.Configurable
+import com.pedropathing.ivy.Command
 import com.qualcomm.robotcore.util.RobotLog
 import dev.frozenmilk.sinister.SlothTeamCodeLoader
 import dev.nextftc.control.feedback.PIDCoefficients
@@ -29,6 +30,7 @@ object Shooter : Mechanism {
 
     @JvmField var targetRPM = 2500
 
+    @JvmField var pidThreshold = 10.0
     @JvmField
     val motor1 = NextMotor(
         "shooter1",
@@ -56,6 +58,11 @@ object Shooter : Mechanism {
         motor2.zeroPowerBehavior = NextMotor.ZeroPowerBehavior.FLOAT
         AutoAimCalcs.generateShooterEquation()
     }
+
+    fun waitUntilWithinRange() = Command.build()
+        .setDone {
+            motor1.velocityPID.error <= pidThreshold && motor2.velocityPID.error <= pidThreshold
+        }
 
     fun start() = instant {
             SHOOTING = true

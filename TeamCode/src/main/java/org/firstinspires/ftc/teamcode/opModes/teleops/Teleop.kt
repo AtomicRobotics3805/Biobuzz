@@ -37,25 +37,13 @@ class TeleOp(val robot: Allanite) : NextOpMode(robot) {
 
     fun buildDriverControls() {
         Drivetrain.mecanumDriveFieldCentric(
-            Drivetrain.frontLeft,
-            Drivetrain.frontRight,
-            Drivetrain.backLeft,
-            Drivetrain.backRight,
-            Drivetrain.imu,
             gamepad1
         ).schedule()
 
 
-
-        driver.rightStickButton.toggleOnTrue(
-            instant {
-                Drivetrain.imu.resetYaw()
-            }
-        ) // Reset IMU
-
         driver.a.toggleOnTrue(
             instant {
-                Allanite.follower.setPose(Paths.factory.of(8.21, 8.21, 0.0))
+                Allanite.follower.setPose(Paths.factory.of(14.42149/2,16.05929/2, 0.0))
             }
         )
 

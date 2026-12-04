@@ -17,7 +17,7 @@ object MechanismRoutines {
 
     fun BeginShoot() = command {
         await(Shooter.start())
-        await(command { Shooter.motor1.velocityPID.error < 100.0})
+        await(Shooter.waitUntilWithinRange())
         await(Gate.open())
         wait(0.2)
         await(Transfer.slowIn())
@@ -31,7 +31,7 @@ object MechanismRoutines {
 
     fun AutoShootVolley() = command {
         await(Shooter.start())
-        waitUntil { Shooter.motor1.encoderVelocity.into(RotationsPerMinute) >= 250 /*TODO() For some reason the encoder reads at 250 ish when its at 2400. need  to tune the exact number*/ }
+        await(Shooter.waitUntilWithinRange())
         await(Transfer.start())
         wait(3.0) //TODO
         await(Transfer.slowIn())

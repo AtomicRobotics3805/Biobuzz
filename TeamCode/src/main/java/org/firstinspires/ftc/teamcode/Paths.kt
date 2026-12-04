@@ -76,11 +76,11 @@ object Paths {
 
     fun initialize(startPose: Pose) {
         if (GlobalVars.RED_ALLIANCE) {
-            return
+            Allanite.follower.setPose(startPose)
         } else {
             factory.mirrorX(72.0).mirrorY(72.0)
+            Allanite.follower.setPose(startPose)
         }
-        Allanite.follower.setPose(startPose)
     }
 
 }

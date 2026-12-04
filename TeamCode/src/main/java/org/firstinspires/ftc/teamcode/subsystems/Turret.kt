@@ -42,7 +42,7 @@ object Turret : Mechanism {
         turretPos = servo.position.turretServoToTurretAngle()
 
         if (AUTO_AIM) {
-            turretPos = GlobalVars.SHOOTER_AIM.turretAngleDeg.degrees
+            targetPosition = GlobalVars.SHOOTER_AIM.turretAngleDeg.degrees
         }
 
         servo.position = targetPosition.turretAngleToTurretServo()
@@ -57,7 +57,7 @@ object Turret : Mechanism {
 
     // Turret angle to servo position (0.0 - 1.0)
     fun Angle.turretAngleToTurretServo(): Double {
-        return 0.5 + (this.into(Degrees) + turretOffset.into(Degrees))/ turretDegreesPerServoRange
+        return (0.5 + (this.into(Degrees) + turretOffset.into(Degrees))/ turretDegreesPerServoRange).coerceIn(0.0, 1.0)
     }
 
 }

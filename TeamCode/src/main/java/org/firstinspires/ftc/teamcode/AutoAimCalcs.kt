@@ -9,7 +9,7 @@ import kotlin.math.roundToInt
 @Configurable
 object AutoAimCalcs {
 
-    @JvmField var IdleRPM = 2400
+    @JvmField var IdleRPM = 1100
 
     enum class HiveTip {
         LEFT_UP,
@@ -23,11 +23,11 @@ object AutoAimCalcs {
     var shooterEquation = Pair(0.0,0.0) // slope, intercept (y = ax+b)
 
 
-    val redCellRight = Pose(0.0,0.0)
-    val redCellLeft = Pose(0.0,0.0)
+    val redCellRight = Pose(59.35, 54.0)
+    val redCellLeft = Pose(59.35,90.0)
 
-    val blueCellRight = Pose(0.0,0.0)
-    val blueCellLeft = Pose(0.0,0.0)
+    val blueCellRight = Pose(85.1,90.0)
+    val blueCellLeft = Pose(85.1,54.0)
 
 
 
