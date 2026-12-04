@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems
 
+import com.pedropathing.drivetrain.DrivePowers
 import com.pedropathing.ivy.Command
 import com.pedropathing.ivy.commands.Commands
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot
@@ -9,6 +10,8 @@ import dev.nextftc.hardware.actuators.NextMotor
 import dev.nextftc.hardware.sensors.NextDigitalSensor
 import dev.nextftc.hardware.sensors.NextIMU
 import dev.nextftc.robot.Mechanism
+import dev.nextftc.robot.triggers.CommandGamepad
+import org.firstinspires.ftc.teamcode.Allanite
 import kotlin.math.*
 
 
@@ -44,12 +47,11 @@ object Drivetrain : Mechanism {
         val y = -gamepad.left_stick_y // Remember, Y stick value is reversed
         val x = gamepad.left_stick_x
         val rx = gamepad.right_stick_x
-        val botHeading = imu.yaw
+        val botHeading = Allanite.follower.pose().heading()
         // Rotate the movement direction counter to the bot's rotation
         var rotX: Double = x * cos(-botHeading) - y * sin(-botHeading)
         val rotY: Double = x * sin(-botHeading) + y * cos(-botHeading)
 
-        rotX *= 1.1 // Counteract imperfect strafing
 
 
         // Denominator is the largest motor power (absolute value) or 1

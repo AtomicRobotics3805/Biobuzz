@@ -19,7 +19,7 @@ object GlobalVars {
     var SHOOTER_AIM = AutoAimCalcs.AimSolution()
 
     @JvmField
-    var AUTO_AIM = false
+    var AUTO_AIM = true
 
     @JvmField
     var AUTO_DISTANCING = false

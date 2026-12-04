@@ -55,23 +55,23 @@ class TeleOp(val robot: Allanite) : NextOpMode(robot) {
 
         driver.a.toggleOnTrue(
             instant {
-                Allanite.follower.setPose(Paths.factory.of(8.21, 135.79, 0.0))
+                Allanite.follower.setPose(Paths.factory.of(8.21, 8.21, 0.0))
             }
         )
 
-        operator.rightTrigger.isOver(0.5).toggleOnTrue(MechanismRoutines.Intake() ).toggleOnFalse(MechanismRoutines.StopIntake() )
+        driver.rightTrigger.isOver(0.5).toggleOnTrue(MechanismRoutines.Intake() ).toggleOnFalse(MechanismRoutines.StopIntake() )
 
-        operator.leftTrigger.isOver(0.5).toggleOnTrue(Intake.reverse() ).toggleOnFalse( Intake.slowOut() )
+        driver.leftTrigger.isOver(0.5).toggleOnTrue(Intake.reverse() ).toggleOnFalse( Intake.slowOut() )
 
-        operator.leftBumper.toggleOnTrue(MechanismRoutines.BeginShoot() ).toggleOnFalse(MechanismRoutines.StopIntake() )
+        driver.leftBumper.toggleOnTrue(MechanismRoutines.BeginShoot() ).toggleOnFalse(MechanismRoutines.EndShoot() )
 
-        operator.rightBumper.toggleOnTrue(
+        driver.rightBumper.toggleOnTrue(
             command {
                 await(Intake.start())
                 await(Transfer.slowOut())
             }).toggleOnFalse(MechanismRoutines.StopIntake())
 
-        operator.a.whileTrue(command {GlobalVars.AUTO_AIM = false}).whileFalse(command { GlobalVars.AUTO_AIM = true })
+        driver.a.whileTrue(command {GlobalVars.AUTO_AIM = false}).whileFalse(command { GlobalVars.AUTO_AIM = true })
     }
 
     override fun end() {

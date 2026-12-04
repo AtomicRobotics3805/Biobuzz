@@ -30,7 +30,7 @@ object Turret : Mechanism {
     var turretPos = 0.0.degrees
 
     @JvmField
-    var turretOffset = 45.0.degrees
+    var turretOffset = 100.0.degrees
 
     val servo = NextServo("turret")
 

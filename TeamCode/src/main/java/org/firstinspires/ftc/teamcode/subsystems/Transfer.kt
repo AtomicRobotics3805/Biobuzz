@@ -19,7 +19,7 @@ object Transfer : Mechanism {
 
     fun start() = instant { motor.throttle = 1.0 }
     fun slowIn() = instant { motor.throttle = 0.4 }
-    fun slowOut() = instant { motor.throttle = -0.2 }
+    fun slowOut() = instant { motor.throttle = -0.4 }
     fun stop() = instant { motor.throttle = 0.0 }
     fun reverse() = instant { motor.throttle = -1.0 }
 }

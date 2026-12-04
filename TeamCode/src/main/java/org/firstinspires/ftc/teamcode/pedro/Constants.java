@@ -31,10 +31,10 @@ public class Constants {
         c.xPodName.set("LF");
         c.yPodName.set("LB");
         c.imuName.set("imu");
-        c.xPodOffset.set(25.67209956097092);
-        c.yPodOffset.set(4.986722243422462);
-        c.forwardTicksToInches.set(0.002968434);
-        c.strafeTicksToInches.set(0.002968434);
+        c.xPodOffset.set(-2.9882074227717412);
+        c.yPodOffset.set(3.8838831446220308);
+        c.forwardTicksToInches.set(0.0019014702041465232);
+        c.strafeTicksToInches.set(0.0027518269929558553);
         c.xPodDirection.set(Encoder.REVERSE);
         c.yPodDirection.set(Encoder.FORWARD);
         c.imu.set(new RevHubIMU(new RevHubOrientationOnRobot(
@@ -42,7 +42,6 @@ public class Constants {
                 RevHubOrientationOnRobot.UsbFacingDirection.BACKWARD
         )));
     });
-
 
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {

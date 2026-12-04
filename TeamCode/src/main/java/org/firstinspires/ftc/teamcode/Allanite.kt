@@ -71,11 +71,10 @@ object Allanite : NextRobot {
 //            Shooter.motor.encoderVelocity.magnitude,
 //            Shooter.motor.throttle
 //        )
-
-//        panelsField.cursorX = follower.pose().x()
-//        panelsField.cursorY = follower.pose().y()
-//        panelsField.cursorHeading = follower.pose().heading()
-//        panelsField.rect( 14.42149,16.05929)
-//        panelsField.update()
+        panelsField.cursorX = follower.pose().x()
+        panelsField.cursorY = follower.pose().y()
+        panelsField.cursorHeading = follower.pose().heading()
+        panelsField.rect( 14.42149,16.05929)
+        panelsField.update()
     }
 }
